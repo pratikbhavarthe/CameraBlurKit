@@ -1,50 +1,65 @@
-# Welcome to your Expo app 👋
+# CameraBlurKit
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native experiment that turns your camera feed into a live background with a frosted glass effect. The UI elements act as windows, revealing the camera through blurred layers.
 
-## Get started
+## Overview
 
-1. Install dependencies
+This app demonstrates an interesting visual technique where text and interface elements serve as masks for the camera feed. Instead of the camera being a separate view, it becomes part of the background, visible only through the UI components themselves.
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- Live camera feed as background
+- Dual-layer blur for depth effect
+- User list with masked camera visibility
+- Permission handling with fallback UI
 
-   ```bash
-   npx expo start
-   ```
+## Built With
 
-In the output, you'll find options to open the app in a
+- Expo Camera
+- Expo Blur
+- React Native Masked View
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Getting Started
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Install dependencies:
 
 ```bash
-npm run reset-project
+pnpm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Run on iOS:
 
-## Learn more
+```bash
+npx expo run:ios
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Run on Android:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo run:android
+```
 
-## Join the community
+## How It Works
 
-Join our community of developers creating universal apps.
+The app uses `MaskedView` to create a cutout effect. The camera feed sits behind blur layers, and the mask (your UI) determines where the blurred camera shows through. It's a simple technique that creates an interesting visual depth.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project Structure
+
+```
+components/
+  Scene.tsx           # Main camera container
+  MaskContent.tsx     # UI mask layer
+  UserRow.tsx         # List item component
+  PermissionState.tsx # Permission handling
+
+hooks/
+  useCamera.ts        # Camera permission logic
+
+constants/
+  camera.ts           # Blur and zoom settings
+  user.ts             # Sample data
+```
+
+## License
+
+MIT
